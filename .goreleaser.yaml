@@ -1,0 +1,37 @@
+version: 2
+project_name: pin
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/pin
+    binary: pin
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.ShortCommit}}
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^chore:", "^site:"]
+
+release:
+  footer: |
+    **Install:** `curl -fsSL https://pin.srlgpta.xyz/install.sh | sh` or `go install github.com/saral-gupta7/pin/cmd/pin@latest`
+    One binary, nothing else required. Optional: ghostscript (stronger compression), poppler (pages to images).

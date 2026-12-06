@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pin · PDF chores, pinned down</title>
+  <meta name="description" content="pin is a calm terminal UI for everyday PDF jobs: merge, split, reorder, compress, lock and number. One small binary, nothing else to install.">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://pin.srlgpta.xyz/">
+  <meta property="og:title" content="pin · PDF chores, pinned down">
+  <meta property="og:description" content="A calm terminal UI for everyday PDF jobs. One small binary, nothing else to install.">
+  <meta property="og:url" content="https://pin.srlgpta.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pin.srlgpta.xyz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="/" aria-label="pin home"><span class="head" aria-hidden="true"></span>pin</a>
+      <nav>
+        <a href="#contents">contents</a>
+        <a href="#install">install</a>
+        <a href="https://github.com/saral-gupta7/pin" target="_blank" rel="noreferrer">source</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">a terminal ui for PDFs</p>
+        <h1>PDF chores,<br><em>pinned down.</em></h1>
+        <p class="lead">Merge, split, reorder, compress, lock and number PDFs from a quiet little terminal app. One binary with the PDF engine inside, so there's nothing else to install.</p>
+      </section>
+
+      <figure class="desk" aria-label="pin, at work">
+        <div class="sheet sheet-back-2" aria-hidden="true"></div>
+        <div class="sheet sheet-back-1" aria-hidden="true"></div>
+        <div class="sheet sheet-front" aria-hidden="true">
+          <span class="pushpin"><i></i></span>
+          <pre id="screen"></pre>
+        </div>
+        <figcaption><span class="fig">fig. 1</span> <span id="caption">Pick a job. Or just start typing.</span></figcaption>
+      </figure>
+
+      <section class="install" id="install">
+        <h2 class="label">Install</h2>
+        <div class="card">
+          <div class="way" role="group" aria-label="Install method">
+            <button aria-pressed="true" data-cmd="curl -fsSL https://pin.srlgpta.xyz/install.sh | sh">script</button>
+            <button aria-pressed="false" data-cmd="go install github.com/saral-gupta7/pin/cmd/pin@latest">go</button>
+            <a href="https://github.com/saral-gupta7/pin/releases/latest" target="_blank" rel="noreferrer">binaries</a>
+          </div>
+          <div class="line">
+            <span class="ps" aria-hidden="true">$</span>
+            <code id="cmd">curl -fsSL https://pin.srlgpta.xyz/install.sh | sh</code>
+            <button class="copy" id="copy">copy</button>
+          </div>
+          <p class="aside">That's all it needs. Optional extras: <code>ghostscript</code> for stronger compression, <code>poppler</code> to turn pages into images.</p>
+        </div>
+      </section>
+
+      <section class="contents" id="contents" aria-labelledby="contents-title">
+        <h2 class="label" id="contents-title">Contents</h2>
+        <ol id="toc"></ol>
+        <p class="toc-note">Pages take <code>1-3,7</code>, <code>10-</code>, <code>even</code> or <code>odd</code>.</p>
+      </section>
+
+      <section class="notes">
+        <p><em>Nothing to install.</em> The PDF engine is compiled in. No Acrobat, no website that keeps your files, no Python.</p>
+        <p><em>Never overwrites.</em> Results land beside the original as <code>report-merged.pdf</code> or <code>report-numbered.pdf</code>.</p>
+        <p><em>Scripts, too.</em> Every job is a plain command: <code>pin pages scan.pdf --action remove --pages even</code>.</p>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <h2 class="label">Colophon</h2>
+      <p>Set in Newsreader and Geist Mono. Built on <a href="https://github.com/pdfcpu/pdfcpu" target="_blank" rel="noreferrer">pdfcpu</a> and <a href="https://github.com/charmbracelet/bubbletea" target="_blank" rel="noreferrer">Bubble Tea</a>. Made by <a href="https://srlgpta.xyz" target="_blank" rel="noreferrer">saral</a>, MIT licensed. A sibling of <a href="https://cue.srlgpta.xyz">cue</a>.</p>
+    </footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
